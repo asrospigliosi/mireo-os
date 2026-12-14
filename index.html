@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root {
-    --bg: #FAFAF8; --chip-bg: #F7F6F3; --card-border: #E7E5DF; --owner-gray: #7A7872; --badge-bg: currentColor; --badge-check: #FFFFFF; --check-scale: 1; --avatar-size: 17px;
+    --bg: #FAFAF8; --chip-bg: #F7F6F3; --card-border: #E7E5DF; --owner-gray: #7A7872; --st-bien: #15803D; --st-atencion: #B45309; --st-critico: #B91C1C; --badge-bg: currentColor; --badge-check: #FFFFFF; --check-scale: 1; --avatar-size: 17px;
     --surface: #FFFFFF;
     --border: #E7E5DF;
     --border-strong: #D6D3CA;
@@ -38,7 +38,7 @@
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0F0F0E;
-      --surface: #1A1A18; --chip-bg: #060606; --card-border: transparent; --owner-gray: #9A978F; --badge-bg: #0A0A09; --badge-check: currentColor; --check-scale: .85; --avatar-size: 19px;
+      --surface: #1A1A18; --chip-bg: #060606; --card-border: transparent; --owner-gray: #9A978F; --st-bien: #4ADE80; --st-atencion: #F5B544; --st-critico: #F87171; --badge-bg: #0A0A09; --badge-check: currentColor; --check-scale: .85; --avatar-size: 19px;
       --border: #2E2D2A;
       --border-strong: #454339;
       --text: #F2F1EC;
@@ -52,7 +52,7 @@
     }
   }
   :root[data-theme="light"] {
-    --bg: #FAFAF8; --chip-bg: #F7F6F3; --card-border: #E7E5DF; --owner-gray: #7A7872; --badge-bg: currentColor; --badge-check: #FFFFFF; --check-scale: 1; --avatar-size: 17px;
+    --bg: #FAFAF8; --chip-bg: #F7F6F3; --card-border: #E7E5DF; --owner-gray: #7A7872; --st-bien: #15803D; --st-atencion: #B45309; --st-critico: #B91C1C; --badge-bg: currentColor; --badge-check: #FFFFFF; --check-scale: 1; --avatar-size: 17px;
     --surface: #FFFFFF;
     --border: #E7E5DF;
     --border-strong: #D6D3CA;
@@ -67,7 +67,7 @@
   }
   :root[data-theme="dark"] {
     --bg: #0F0F0E;
-    --surface: #1A1A18; --chip-bg: #060606; --card-border: transparent; --owner-gray: #9A978F; --badge-bg: #0A0A09; --badge-check: currentColor; --check-scale: .85; --avatar-size: 19px;
+    --surface: #1A1A18; --chip-bg: #060606; --card-border: transparent; --owner-gray: #9A978F; --st-bien: #4ADE80; --st-atencion: #F5B544; --st-critico: #F87171; --badge-bg: #0A0A09; --badge-check: currentColor; --check-scale: .85; --avatar-size: 19px;
     --border: #2E2D2A;
     --border-strong: #454339;
     --text: #F2F1EC;
@@ -160,13 +160,13 @@
     background: var(--surface);
     border: 1px solid var(--card-border);
     border-radius: 12px;
-    padding: 17px 18px 25px;
+    padding: 17px 18px 18px;
     min-height: 150px;
     min-width: 0;
     display: flex;
     flex-direction: column;
   }
-  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; padding: 8px 0; min-width: 0; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; padding: 8px 0; min-width: 0; }
   .card-head-left { display: flex; align-items: center; gap: 12px; min-width: 0; overflow: hidden; }
   .card-social { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .card-social a, .card-social span {
@@ -176,6 +176,7 @@
   }
   .card-social a:hover { color: var(--text); }
   .card-social .pending { color: var(--text-muted); opacity: 0.45; filter: grayscale(1); cursor: default; }
+  .card-foot { margin-top: auto; padding-top: 20px; }
   .avatar {
     width: var(--avatar-size); height: var(--avatar-size);
     display: flex; align-items: center; justify-content: center;
@@ -184,6 +185,19 @@
   .avatar svg { width: 100%; height: 100%; }
   .avatar svg path + path { transform: scale(var(--check-scale)); transform-origin: 12px 12px; }
   .avatar img { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap;
+    font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
+    color: var(--st-color); background: color-mix(in srgb, var(--st-color) 14%, transparent);
+    border: 1px solid transparent; font-family: inherit; line-height: 1.4; cursor: pointer;
+  }
+  .status-none { --st-color: var(--text-muted); background: transparent; border-style: dashed; border-color: var(--border-strong); opacity: 0.6; }
+  .status-none::before { display: none; }
+  .status:hover { opacity: 1; }
+  .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--st-color); }
+  .status-bien { --st-color: var(--st-bien); }
+  .status-atencion { --st-color: var(--st-atencion); }
+  .status-critico { --st-color: var(--st-critico); }
   .card-name { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 
   .link-rows { display: flex; flex-direction: column; gap: 6px; }
@@ -516,7 +530,35 @@ const SHORT_NAMES = {
   "Koketa PE": "KOPE", "Koketa CL": "KOCL", "CROMO": "CRO", "Micro PE": "MIC",
   "Planeta Diseño": "PD", "Avanzar Therapy": "AT"
 };
+/* Estado semanal (se actualiza cada lunes según ROAS y rendimiento de la semana anterior).
+   En cada marca: status: "bien" | "atencion" | "critico". Sin status = no se muestra etiqueta. */
+const STATUS_WEEK = "";  // ej. "8–14 dic" (se muestra al pasar el cursor)
+const STATUS_LABELS = { bien: "Bien", atencion: "Atención", critico: "Crítico" };
 const OWNER_COLORS = { alvaro: "#3797EF", abigail: "#a374ff", gris: "var(--owner-gray)" };
+
+/* Estado semanal: se marca con un clic en la etiqueta de la tarjeta
+   (Estado → Bien → Atención → Crítico → Estado) y se guarda en este navegador. */
+const STATUS_ORDER = ["", "bien", "atencion", "critico"];
+let statusStore = {};
+try { statusStore = JSON.parse(localStorage.getItem("mireo-status") || "{}"); } catch (e) {}
+function getStatus(b) { return b.name in statusStore ? statusStore[b.name] : (b.status || ""); }
+function statusPill(b) {
+  const st = getStatus(b);
+  const label = st ? STATUS_LABELS[st] : "Estado";
+  return `<button type="button" class="status status-${st || "none"}" data-brand="${b.name}" title="Estado de la semana (clic para cambiar)">${label}</button>`;
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".status");
+  if (!btn) return;
+  const name = btn.dataset.brand;
+  const cur = btn.className.match(/status-(\w+)/)[1];
+  const curKey = cur === "none" ? "" : cur;
+  const next = STATUS_ORDER[(STATUS_ORDER.indexOf(curKey) + 1) % STATUS_ORDER.length];
+  statusStore[name] = next;
+  try { localStorage.setItem("mireo-status", JSON.stringify(statusStore)); } catch (err) {}
+  btn.className = "status status-" + (next || "none");
+  btn.textContent = next ? STATUS_LABELS[next] : "Estado";
+});
 
 function buildCard(b) {
   const card = document.createElement("div");
@@ -531,16 +573,17 @@ function buildCard(b) {
         <div class="card-name" title="${b.name}">${USE_SHORT_NAMES ? (SHORT_NAMES[b.name] || b.name) : b.name}</div>
         ${b.flag ? FLAG_SVGS[b.flag] : ""}
       </div>
-      <div class="card-social">
-        ${socialIcon("web", b.web, "Web")}
-        ${socialIcon("facebook", b.facebook, "Facebook")}
-        ${socialIcon("instagram", b.instagram, "Instagram")}
-        ${socialIcon("tiktok", b.tiktok, "TikTok")}
-      </div>
+      ${statusPill(b)}
     </div>
     <div class="link-rows">
       <div class="link-row">${buildRow2(b)}</div>
       <div class="link-row">${buildRow1(b)}${buildRow3(b)}</div>
+    </div>
+    <div class="card-social card-foot">
+      ${socialIcon("web", b.web, "Web")}
+      ${socialIcon("facebook", b.facebook, "Facebook")}
+      ${socialIcon("instagram", b.instagram, "Instagram")}
+      ${socialIcon("tiktok", b.tiktok, "TikTok")}
     </div>
   `;
 
